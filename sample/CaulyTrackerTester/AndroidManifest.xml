@@ -67,6 +67,10 @@
             android:name=".WebviewActivity"
             android:label="@string/title_activity_webview" >
         </activity>
+        <activity
+            android:name=".AcousticActivity"
+            android:label="@string/title_activity_acoustic" >
+        </activity>
 
         <meta-data
             android:name="cauly_track_code"

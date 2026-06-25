@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ── 화면 제목 ──────────────────────────────────── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="음향효과 &amp; 발열 제어"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ── 발열 상태 카드 ─────────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="발열 모니터링"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#616161"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tv_thermal_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="발열 단계: 정상"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#4CAF50"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tv_thermal_temp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="배터리 온도: --"
+                android:textSize="13sp"
+                android:textColor="#757575"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tv_thermal_policy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="허용 효과: 전체\n최대 볼륨: 100%"
+                android:textSize="12sp"
+                android:textColor="#9E9E9E" />
+        </LinearLayout>
+
+        <!-- ── 마스터 스위치 카드 ─────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="전체 음향효과 스위치"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#616161"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tv_master_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="음향효과: 활성화됨"
+                    android:textSize="15sp"
+                    android:textColor="#4CAF50" />
+
+                <Switch
+                    android:id="@+id/switch_master_acoustic"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="OFF 시 모든 AudioFX DSP 연산을 중단하여 발열을 즉시 억제합니다."
+                android:textSize="11sp"
+                android:textColor="#BDBDBD"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- ── 개별 효과 카드 ─────────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="개별 음향효과 제어"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#616161"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="빨간색 = 발열 정책으로 차단됨"
+                android:textSize="11sp"
+                android:textColor="#BDBDBD"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 1행: 저음 강화 / 이퀄라이저 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="4dp">
+
+                <CheckBox
+                    android:id="@+id/cb_bass_boost"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="저음 강화"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cb_equalizer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="이퀄라이저"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 2행: 잔향 효과 / 가상 서라운드 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="4dp">
+
+                <CheckBox
+                    android:id="@+id/cb_reverb"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="잔향 효과"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cb_virtualizer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="가상 서라운드"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- 3행: 음압 강화 -->
+            <CheckBox
+                android:id="@+id/cb_loudness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="음압 강화"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- ── 발열 시뮬레이션 카드 ──────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="발열 시뮬레이션 (테스트용)"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#616161"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="에뮬레이터나 실기기에서 발열 단계를 수동으로 주입하여\n음향 정책 자동 적용을 확인합니다."
+                android:textSize="12sp"
+                android:textColor="#9E9E9E"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_simulate_heat"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="발열 증가 ▲"
+                    android:backgroundTint="#FF7043"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btn_simulate_cool"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="발열 감소 ▼"
+                    android:backgroundTint="#42A5F5"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ── 발열 단계 설명 카드 ───────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="발열 단계별 음향 정책"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#616161"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="정상  (&lt;37°C)  : 전체 허용  볼륨 100%\n경미  (37~42°C) : REVERB·VIRTUAL 제한  볼륨 85%\n보통  (42~46°C) : EQ·저음만  볼륨 65%\n심각  (46~50°C) : EQ만  볼륨 45%\n임계  (50~55°C) : 전부 차단  볼륨 20%\n비상  (55°C+)   : 강제 차단  볼륨 0%"
+                android:textSize="12sp"
+                android:textColor="#616161"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

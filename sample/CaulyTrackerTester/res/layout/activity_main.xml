@@ -103,4 +103,13 @@
 
         android:text="To Webview" />
 
+    <Button
+        android:id="@+id/btn_move_acoustic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/btn_move_webview"
+        android:layout_centerHorizontal="true"
+
+        android:text="음향효과 &amp; 발열 제어" />
+
 </RelativeLayout>

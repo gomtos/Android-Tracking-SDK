@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 	private Button btnCustomEvent;
 	private Button btnMoveEvent;
 	private Button btnMoveWebview;
+	private Button btnMoveAcoustic;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +58,9 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 
 		btnMoveWebview = (Button) findViewById(R.id.btn_move_webview);
 		btnMoveWebview.setOnClickListener(this);
+
+		btnMoveAcoustic = (Button) findViewById(R.id.btn_move_acoustic);
+		btnMoveAcoustic.setOnClickListener(this);
 
 		Uri data = this.getIntent().getData();
 		if (data != null && data.isHierarchical()) {
@@ -174,6 +178,11 @@ public class MainActivity extends AppCompatActivity implements OnClickListener {
 				Intent eventPageIntent = new Intent(this, WebviewActivity.class);
 				startActivity(eventPageIntent);
 
+			}
+
+			if (v.getId() == R.id.btn_move_acoustic) {
+				Intent acousticIntent = new Intent(this, AcousticActivity.class);
+				startActivity(acousticIntent);
 			}
 		} catch (CaulyException e) {
 			// TODO Auto-generated catch block
