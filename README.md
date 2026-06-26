@@ -14,11 +14,13 @@ CAULY Tracking Android SDK
 | 1.0.4 | 2016.06.27 | 권대화(neilkwon@fsn.co.kr) - Android version 2.3 대응 |
 | 1.0.5 | 2016.06.29 | 권대화(neilkwon@fsn.co.kr) - ContentView Bug Fix / Install referrer 로직보완 |
 | 1.0.5 | 2016.07.04 | 권대화(neilkwon@fsn.co.kr) - 정밀성을 위한 추가 정보 전송 |
+| 1.0.6 | 2026.06.26 | - 음향효과 기능 추가 (과열 방지 설계 포함) |
 
 ### Table of contents
  - CAULY Tracking Android SDK
 	- [연동 절차](#연동-절차)
 	- [SDK 적용](#sdk-적용)
+	- [음향효과 기능 (SoundEffectManager)](#음향효과-기능)
 		- [Project Setting](#project-setting)
 			- proguard
 			- Initialize
@@ -507,4 +509,67 @@ Android Play service에서 제공하는 Google Advertising ID를 얻습니다.
 </html>
 ```
 
+
+---
+
+## 음향효과 기능
+
+`com.fsn.cauly.tracker.sound` 패키지는 짧은 효과음(클릭, 구매 완료 등)을 재생하되, **기기 과열을 방지**하도록 설계되었습니다.
+
+### 과열 원인 및 해결 전략
+
+| 원인 | 해결 방법 |
+|------|----------|
+| 매 재생마다 오디오 디코딩 (MediaPlayer) | `SoundPool`로 교체 — 사운드를 미리 한 번만 디코딩해 메모리에 보관 |
+| 동시 스트림 무제한 | `maxStreams` 설정으로 동시 재생 수 제한 |
+| 기기가 뜨거워도 계속 재생 | `ThermalMonitor`가 온도를 감지하면 자동으로 재생 일시 중단 |
+| 같은 사운드 루프 재생 | `repeatCooldownMs` 쿨다운으로 연속 재생 차단 |
+| 백그라운드에서 리소스 미해제 | `stop()` 호출 시 SoundPool 완전 해제 |
+
+### 클래스 구조
+
+```
+SoundEffectConfig    — 최대 스트림 수, 과열 임계값, 쿨다운 설정
+ThermalMonitor       — API 29+: PowerManager.ThermalStatusListener
+                       API 28-: BatteryManager 온도 폴백 (38/42/46°C)
+SoundEffectManager   — SoundPool 래퍼 + 위 두 클래스 통합
+```
+
+### 사용 예시
+
+```java
+// 1. 설정 빌드
+SoundEffectConfig config = SoundEffectConfig.builder()
+    .maxStreams(3)
+    .thermalThreshold(SoundEffectConfig.ThermalThreshold.MODERATE)
+    .repeatCooldownMs(150)
+    .build();
+
+// 2. 매니저 초기화 (onCreate)
+SoundEffectManager mgr = new SoundEffectManager(context, config);
+mgr.start();
+
+// 3. 사운드 사전 로드 (한 번만)
+int clickId = mgr.load(R.raw.click);
+
+// 4. 재생 (과열 시 false 반환)
+boolean played = mgr.play(clickId);
+
+// 5. 해제 (onDestroy)
+mgr.stop();
+```
+
+### ThermalThreshold 값
+
+| 값 | 설명 |
+|----|------|
+| `LIGHT` | 경미한 발열부터 재생 중단 (가장 보수적) |
+| `MODERATE` | 중간 발열부터 중단 **(기본값)** |
+| `SEVERE` | 심각한 발열부터 중단 (가장 관대) |
+
+### API 레벨 호환성
+
+- **API 29+**: `PowerManager.OnThermalStatusChangedListener` 사용 (정확한 열 상태)
+- **API 21-28**: `BatteryManager` 배터리 온도로 대체 (38°C / 42°C / 46°C 임계값)
+- **API 21 미만**: `SoundPool` 레거시 생성자 사용
 
